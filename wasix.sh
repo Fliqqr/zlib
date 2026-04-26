@@ -12,14 +12,15 @@ if [[ -z "${WASIX_SYSROOT}" ]]; then
     exit 1
 fi
 
-export RANLIB="$WASI_SDK_PATH/bin/ranlib"
-export AR="$WASI_SDK_PATH/bin/ar"
-export NM="$WASI_SDK_PATH/bin/nm"
-export CC="$WASI_SDK_PATH/bin/clang"
-export CXX="$WASI_SDK_PATH/bin/clang"
+export CC="wasixcc"
+export CXX="wasix++"
+export AR="wasixar"
+export RANLIB="wasixranlib"
+export NM="wasixnm"
 export CFLAGS="\
 --sysroot=$WASIX_SYSROOT \
 --target=wasm32-wasi \
+-fwasm-exceptions \
 -matomics \
 -mbulk-memory \
 -mmutable-globals \
@@ -38,6 +39,7 @@ export CFLAGS="\
 -g \
 -flto"
 LDFLAGS="\
+-fwasm-exceptions \
 -Wl,--shared-memory \
 -Wl,--max-memory=4294967296 \
 -Wl,--import-memory \
